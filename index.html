@@ -1505,6 +1505,115 @@
       #music.muted .off {
         display: block;
       }
+
+      /* ---------- Wedding Countdown ---------- */
+
+      .wedding-countdown-label {
+        font-style: italic;
+        font-size: 1.1rem;
+        color: var(--maroon-soft);
+        margin-top: 3rem;
+        text-align: center;
+      }
+
+      .wedding-countdown {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 35px;
+        flex-wrap: nowrap;
+      }
+
+      .wedding-countdown .count-box {
+        width: 4.5rem;
+        height: 5rem;
+        border-radius: 40px;
+        box-shadow:
+          0 8px 16px rgba(94, 26, 36, 0.14),
+          0 0 0 rgba(255, 255, 255, 0.7) inset;
+        background: linear-gradient(
+          rgba(255, 255, 255, 0.55),
+          rgba(244, 226, 204, 0.35)
+        );
+        border: 1.5px solid rgba(205, 168, 130, 0.55);
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .wedding-countdown .count-box b {
+        font-weight: 500;
+        font-size: 1.7rem;
+        color: var(--maroon);
+        line-height: 1.2;
+        margin-top: 1rem;
+      }
+
+      .wedding-countdown .count-box small {
+        font-family: var(--f-label);
+        font-size: 0.7rem;
+        line-height: 0.1;
+        color: var(--maroon-soft);
+        margin-bottom: 1.5rem;
+      }
+
+      /* Countdown entrance animation */
+
+      .wedding-countdown.rv .count-box {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+        transition:
+          opacity 0.6s ease,
+          transform 0.8s cubic-bezier(0.2, 0.9, 0.25, 1);
+      }
+
+      .wedding-countdown.in .count-box {
+        opacity: 1;
+        transform: none;
+      }
+
+      .wedding-countdown.in .count-box:nth-child(2) {
+        transition-delay: 100ms;
+      }
+
+      .wedding-countdown.in .count-box:nth-child(3) {
+        transition-delay: 200ms;
+      }
+
+      .wedding-countdown.in .count-box:nth-child(4) {
+        transition-delay: 300ms;
+      }
+
+      @media (max-width: 360px) {
+        .wedding-countdown {
+          gap: 0.35rem;
+        }
+
+        .wedding-countdown .count-box {
+          width: 4.1rem;
+        }
+      }
+
+      /* ---------- Chhatri & Garland Visual Fix ---------- */
+
+      /* Chhatri */
+      .chh-art img {
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+
+        filter: drop-shadow(0 8px 10px rgba(94, 26, 36, 0.12));
+      }
+
+      /* Garland */
+      .endgar {
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+
+        filter: none;
+      }
     </style>
   </head>
 
@@ -1714,6 +1823,32 @@
             </div>
             <p class="scroll-hint" id="scrollHint" data-t="pullHint"></p>
           </div>
+
+          <div class="wedding-countdown-label rv">
+            Counting down to the big day
+          </div>
+
+          <div class="wedding-countdown rv">
+            <div class="count-box">
+              <b id="weddingDays">00</b>
+              <small>Days</small>
+            </div>
+
+            <div class="count-box">
+              <b id="weddingHours">00</b>
+              <small>Hours</small>
+            </div>
+
+            <div class="count-box">
+              <b id="weddingMinutes">00</b>
+              <small>Minutes</small>
+            </div>
+
+            <div class="count-box">
+              <b id="weddingSeconds">00</b>
+              <small>Seconds</small>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1755,7 +1890,7 @@
         <div class="scrim"></div>
         <div class="in">
           <div class="chh-art rv" id="chhArt">
-            <img src="images/chhatri.webp" alt="" width="480" height="580" />
+            <img src="images/chhatri.png" alt="" width="480" height="580" />
           </div>
           <p class="await rv" data-t="await"></p>
           <p class="names rv">
@@ -1810,7 +1945,7 @@
         </div>
         <img
           class="endgar rv"
-          src="images/garland-clean.webp"
+          src="images/garland.png"
           alt=""
           width="730"
           height="272"
@@ -2742,6 +2877,40 @@
         );
         run();
       }
+
+      /* ---------- Wedding Countdown ---------- */
+
+      (function () {
+        const days = document.getElementById("weddingDays");
+        const hours = document.getElementById("weddingHours");
+        const minutes = document.getElementById("weddingMinutes");
+        const seconds = document.getElementById("weddingSeconds");
+
+        // Nishita & Rudransh wedding date
+        const TARGET = new Date("2026-12-11T20:00:00+05:30").getTime();
+
+        function pad(value) {
+          return String(value).padStart(2, "0");
+        }
+
+        function updateCountdown() {
+          const remaining = Math.max(
+            0,
+            Math.floor((TARGET - Date.now()) / 1000),
+          );
+
+          days.textContent = pad(Math.floor(remaining / 86400));
+
+          hours.textContent = pad(Math.floor((remaining % 86400) / 3600));
+
+          minutes.textContent = pad(Math.floor((remaining % 3600) / 60));
+
+          seconds.textContent = pad(remaining % 60);
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      })();
     </script>
   </body>
 </html>
