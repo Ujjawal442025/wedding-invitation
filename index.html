@@ -920,6 +920,17 @@
       .ecard dd {
         color: var(--maroon);
       }
+      .ecard .sw {
+        display: inline-block;
+        width: 1.1em;
+        height: 1.1em;
+        border-radius: 50%;
+        background: var(--c);
+        border: 1.5px solid rgba(94, 26, 36, 0.6);
+        box-shadow: 0 1px 3px rgba(94, 26, 36, 0.3);
+        margin-right: 0.5em;
+        vertical-align: -0.18em;
+      }
       .ecard .acts {
         display: flex;
         flex-wrap: wrap;
@@ -930,88 +941,6 @@
       .ecard .acts .btn {
         padding: 8px 16px;
         font-size: 0.95rem;
-      }
-
-      /* ---------- 5. moments ---------- */
-      .moments {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 26px 16px;
-        margin-top: 30px;
-        padding: 0 4px;
-      }
-      .pola {
-        background: #fffaf0;
-        padding: 8px 8px 10px;
-        box-shadow: 0 8px 20px rgba(94, 26, 36, 0.22);
-        border: 0;
-        cursor: pointer;
-        font-family: inherit;
-        color: inherit;
-        transform: rotate(var(--r, -3deg));
-        transition: transform 0.35s;
-        text-align: center;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .pola:nth-child(even) {
-        margin-top: 26px;
-      }
-      .pola:hover,
-      .pola:focus-visible {
-        transform: rotate(0) scale(1.03);
-        z-index: 2;
-      }
-      .pola .ph-img {
-        aspect-ratio: 4/5;
-        background: linear-gradient(160deg, #f9d9bd, #f2bfa9);
-        background-size: cover;
-        background-position: center;
-        display: grid;
-        place-items: center;
-        font-size: 0.8rem;
-        color: var(--maroon-soft);
-      }
-      .pola figcaption,
-      .pola .cap {
-        font-family: var(--f-name);
-        font-style: italic;
-        font-size: 1rem;
-        margin-top: 6px;
-        line-height: 1.3;
-      }
-      #lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 90;
-        background: rgba(94, 26, 36, 0.82);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-      }
-      #lightbox.show {
-        display: flex;
-      }
-      #lightbox .lb-img {
-        width: min(420px, 92vw);
-        aspect-ratio: 4/5;
-        background: #fffaf0 center/cover no-repeat;
-        border: 10px solid #fffaf0;
-        border-bottom-width: 44px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
-      }
-      #lightbox button {
-        position: absolute;
-        top: calc(16px + var(--sat));
-        right: 16px;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        border: 0;
-        background: #fff1dc;
-        color: var(--maroon);
-        font-size: 1.4rem;
-        cursor: pointer;
       }
 
       /* ---------- 6. chhatri + rsvp ---------- */
@@ -1961,21 +1890,6 @@
         </div>
       </section>
 
-      <!-- ========== PAGE 5 · PRE-WEDDING MOMENTS ========== -->
-      <section class="sec warm w2" id="p5">
-        <div class="bg" data-img="images/06-moments-paper" data-par="10"></div>
-        <div class="scrim"></div>
-        <div class="in">
-          <p class="label rv" data-t="momLabel"></p>
-          <h2
-            class="head rv"
-            style="font-size: 2.1rem; margin-top: 6px"
-            data-t="momTitle"
-          ></h2>
-          <div class="moments" id="moments"></div>
-        </div>
-      </section>
-
       <!-- ========== PAGE 6 · CHHATRI + RSVP ========== -->
       <section class="sec chh warm w3" id="p6">
         <div class="bg" data-img="images/07-chhatri-scene" data-par="12"></div>
@@ -2041,11 +1955,6 @@
       <footer><span data-t="credit"></span></footer>
     </main>
 
-    <div id="lightbox" role="dialog" aria-label="Photo">
-      <div class="lb-img" id="lbImg"></div>
-      <button id="lbClose" aria-label="Close">×</button>
-    </div>
-
     <button id="music" class="muted" aria-label="Toggle music" title="Music">
       <svg class="on" viewBox="0 0 24 24">
         <path d="M9 18V5l11-2v13" />
@@ -2103,31 +2012,32 @@
             venue: "Vione – Hall No. 02, Commonwealth Games Village, New Delhi",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Vione+Hall+02+Gate+7+CWG+Stadium+Akshardham+Road+New+Delhi+110092",
-            dress: "Not specified",
             startISO: "2027-01-14T17:00:00+05:30",
             endISO: "2027-01-14T19:00:00+05:30",
           },
           {
             img: "images/art_haldi.png",
             name: "Haldi",
+            dress: "Yellow",
+            dressColor: "#F2C200",
             date: "17 January 2027",
             time: "10:00 AM",
             venue: "Radisson Blu Towers – Hall Pariney, Kaushambi, Ghaziabad",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
-            dress: "Not specified",
             startISO: "2027-01-17T10:00:00+05:30",
             endISO: "2027-01-17T12:00:00+05:30",
           },
           {
             img: "images/art_mehndi.png",
             name: "Mehendi & Sufi Night",
+            dress: "Green",
+            dressColor: "#4F8A3C",
             date: "17 January 2027",
             time: "8:00 PM",
             venue: "Radisson Blu Towers – Hall Adhyay, Kaushambi, Ghaziabad",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
-            dress: "Not specified",
             startISO: "2027-01-17T20:00:00+05:30",
             endISO: "2027-01-17T22:00:00+05:30",
           },
@@ -2139,7 +2049,6 @@
             venue: "Radisson Blu Towers – Hall Utsav, Kaushambi, Ghaziabad",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
-            dress: "Not specified",
             startISO: "2027-01-18T10:00:00+05:30",
             endISO: "2027-01-18T12:00:00+05:30",
           },
@@ -2151,14 +2060,11 @@
             venue: "Vedanta Farms – Hall Nayaab, Adhyatmik Nagar, Ghaziabad",
             mapsLink:
               "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
-            dress: "Not specified",
             startISO: "2027-01-18T20:00:00+05:30",
             endISO: "2027-01-18T23:00:00+05:30",
           },
         ],
 
-        /* Pre-wedding photos */
-        moments: ["", "", "", "", ""],
       };
 
       const T = {
@@ -2293,47 +2199,15 @@
         card.className = "ecard rv";
         card.innerHTML = `${ev.img ? `<img class="art" src="${ev.img}" alt="" loading="lazy" onerror="this.remove()">` : ""}
           <div class="panel"><img class="motif" src="images/motif.webp" alt="" onerror="this.remove()"><h3></h3>
-          <dl><dt>${T.when[LANG]}</dt><dd class="d"></dd><dt>${T.time[LANG]}</dt><dd class="t"></dd><dt>${T.where[LANG]}</dt><dd class="v"></dd><dt>${T.dress[LANG]}</dt><dd class="x"></dd></dl>
+          <dl><dt>${T.when[LANG]}</dt><dd class="d"></dd><dt>${T.time[LANG]}</dt><dd class="t"></dd><dt>${T.where[LANG]}</dt><dd class="v"></dd>${ev.dress ? `<dt>${T.dress[LANG]}</dt><dd class="x"><i class="sw" style="--c:${ev.dressColor || "#ccc"}"></i><span class="xt"></span></dd>` : ""}</dl>
           <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapHref(ev.mapsLink)}">${T.map[LANG]}</a>
           <a class="btn" target="_blank" rel="noopener" href="${gcal({ text: `${ev.name} — ${CONFIG.groomName} & ${CONFIG.brideName}`, location: ev.venue, details: `${ev.date} ${ev.time}`, start: ev.startISO, end: ev.endISO })}">${T.addCal[LANG]}</a></div></div>`;
         put($("h3", card), ev.name);
         put($(".d", card), ev.date);
         put($(".t", card), ev.time);
         put($(".v", card), ev.venue);
-        put($(".x", card), ev.dress);
+        if (ev.dress) put($(".xt", card), ev.dress);
         evlist.appendChild(card);
-      });
-
-      /* ------------------------------ moments gallery ------------------------------ */
-      const mom = $("#moments"),
-        rots = [-4, 3, -2, 4, -3, 2];
-      CONFIG.moments.forEach((cap, i) => {
-        const b = document.createElement("button");
-        b.className = "pola rv";
-        b.style.setProperty("--r", rots[i % rots.length] + "deg");
-        b.dataset.base = `images/moment-${i + 1}`;
-        b.innerHTML = `<div class="ph-img"></div><div class="cap"></div>`;
-        put($(".cap", b), cap);
-        b.setAttribute("aria-label", "Open photo " + (i + 1));
-        mom.appendChild(b);
-        findImage(b.dataset.base, (url) => {
-          if (url) {
-            b.dataset.url = url;
-            $(".ph-img", b).style.backgroundImage = `url("${url}")`;
-          }
-        });
-        b.addEventListener("click", () => {
-          $("#lbImg").style.backgroundImage = b.dataset.url
-            ? `url("${b.dataset.url}")`
-            : "linear-gradient(160deg,#F9D9BD,#F2BFA9)";
-          $("#lightbox").classList.add("show");
-        });
-      });
-      $("#lightbox").addEventListener("click", (e) => {
-        if (e.target.id !== "lbImg") $("#lightbox").classList.remove("show");
-      });
-      addEventListener("keydown", (e) => {
-        if (e.key === "Escape") $("#lightbox").classList.remove("show");
       });
 
       /* ------------------------------ RSVP (form -> WhatsApp message) ------------------------------ */
