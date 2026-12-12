@@ -6,16 +6,16 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>[Groom name] &amp; [Bride name] | Wedding Invitation</title>
+    <title>Pranshu &amp; Akshita | Wedding Invitation</title>
     <meta
       name="description"
-      content="[Groom name] and [Bride name] joyfully invite you to their wedding. [Day, date, year], [Venue name], [City, State]."
+      content="Pranshu and Akshita joyfully invite you to their wedding. [Day, date, year], [Venue name], [City, State]."
     />
     <meta name="theme-color" content="#FCE4C4" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="[Groom name] &amp; [Bride name] | Wedding Invitation"
+      content="Pranshu &amp; Akshita | Wedding Invitation"
     />
     <meta
       property="og:description"
@@ -27,7 +27,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="[Groom name] &amp; [Bride name] | Wedding Invitation"
+      content="Pranshu &amp; Akshita | Wedding Invitation"
     />
     <meta
       name="twitter:description"
@@ -59,6 +59,7 @@
         --f-label: "Cormorant SC", "Cormorant Garamond", serif;
         --f-body: "Cormorant Garamond", serif;
         --f-dev: "Noto Serif Devanagari", serif;
+        --p: calc(min(100vw, 480px) / 1080);
         --sat: env(safe-area-inset-top, 0px);
         --sab: env(safe-area-inset-bottom, 0px);
       }
@@ -1058,25 +1059,109 @@
         color: var(--maroon-soft);
         margin-top: 12px;
       }
-      .ring {
-        width: 130px;
-        height: 130px;
-        margin: 26px auto 0;
-        position: relative;
-      }
-      .ring svg {
-        width: 100%;
-        height: 100%;
-      }
-      .ring .mono {
-        position: absolute;
-        inset: 0;
+      /* RSVP seal (pulsing) */
+      .rseal {
+        margin: calc(26 * var(--p)) auto 0;
+        width: calc(270 * var(--p));
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 0;
+        cursor: pointer;
         display: grid;
         place-items: center;
+        color: #f7e4dc;
+        font-family: "Pinyon Script", cursive;
+        font-size: 1.5rem;
+        background: radial-gradient(
+          circle at 36% 30%,
+          #a8385c,
+          #7a1634 50%,
+          #5a0e26
+        );
+        box-shadow:
+          0 0 0 calc(15 * var(--p)) rgba(190, 150, 160, 0.55),
+          0 calc(9 * var(--p)) calc(20 * var(--p)) rgba(80, 10, 30, 0.4),
+          inset 0 calc(-5 * var(--p)) calc(10 * var(--p)) rgba(0, 0, 0, 0.3);
+        animation: pulse2 2.3s ease-in-out infinite;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .rseal:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 8px;
+      }
+      @keyframes pulse2 {
+        50% {
+          transform: scale(1.045);
+        }
+      }
+
+      /* monogram circle */
+      .mono {
+        position: relative;
+        width: 10rem;
+        height: 10rem;
+        margin: calc(34 * var(--p)) auto 0;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        border: 1px solid rgba(123, 18, 48, 0.75);
+      }
+      .mono::before {
+        content: "";
+        position: absolute;
+        inset: calc(7 * var(--p));
+        border-radius: 50%;
+        border: 1px dashed rgba(123, 18, 48, 0.6);
+      }
+      .mono span {
         font-family: var(--f-name);
         font-weight: 600;
-        font-size: 1.9rem;
+        font-size: 6rem;
         color: var(--maroon);
+        letter-spacing: -0.02em;
+        line-height: 1;
+      }
+
+      /* assistance & coordination */
+      .assist {
+        margin: 46px auto 0;
+        max-width: 340px;
+      }
+      .assist .at {
+        font-family: var(--f-label);
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #7a4a12;
+        line-height: 1.6;
+      }
+      .assist .p {
+        margin-top: 16px;
+      }
+      .assist .p + .p {
+        padding-top: 14px;
+        border-top: 1px solid rgba(143, 100, 32, 0.3);
+      }
+      .assist .nm {
+        font-family: var(--f-name);
+        font-weight: 700;
+        font-size: 1.3rem;
+        color: var(--maroon);
+        line-height: 1.3;
+      }
+      .assist .ph a {
+        font-family: var(--f-label);
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        color: #8f6420;
+        text-decoration: none;
+      }
+      .assist .ph a:hover,
+      .assist .ph a:focus-visible {
+        color: var(--maroon);
+        text-decoration: underline;
       }
       footer {
         padding: 22px 20px calc(30px + var(--sab));
@@ -1130,7 +1215,7 @@
       .chh-art.rv,
       .endgar.rv,
       .btn.rv,
-      .ring.rv {
+      .mono.rv {
         transform: translateY(80px) scale(0.96);
         transition:
           opacity 0.9s ease,
@@ -1141,7 +1226,7 @@
       .chh-art.rv.in,
       .endgar.rv.in,
       .btn.rv.in,
-      .ring.rv.in {
+      .mono.rv.in {
         transform: none;
       }
       .ecard.rv .lt .ch {
@@ -1807,7 +1892,14 @@
                     rel="noopener"
                     data-t="addGoogle"
                   ></a>
-                  <a class="btn" id="icsMain" href="#" data-t="addIcs"></a>
+                  <a
+                    class="btn"
+                    id="icsMain"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-t="addIcs"
+                  ></a>
                 </div>
               </div>
             </div>
@@ -1902,45 +1994,39 @@
             style="font-size: 1.25rem; margin-bottom: 22px"
             data-c="closingLine"
           ></p>
-          <a
-            class="btn solid big rv"
+          <button
+            class="rseal rv"
             id="rsvpBtn"
-            target="_blank"
-            rel="noopener"
+            type="button"
+            aria-label="RSVP"
             data-t="rsvp"
-          ></a>
+          ></button>
           <p class="rsvp-note rv" data-t="rsvpNote"></p>
-          <div class="ring rv">
-            <svg viewBox="0 0 130 130" aria-hidden="true">
-              <circle
-                cx="65"
-                cy="65"
-                r="60"
-                fill="none"
-                stroke="#B8893A"
-                stroke-width="1.2"
-              />
-              <circle
-                cx="65"
-                cy="65"
-                r="55"
-                fill="none"
-                stroke="#D9B66E"
-                stroke-width=".6"
-                stroke-dasharray="2 4"
-              />
-              <path
-                transform="translate(65 14)"
-                d="M0 7c-9-6-9-13-4-13 2 0 4 1 4 3 0-2 2-3 4-3 5 0 5 7-4 13z"
-                fill="#B4382F"
-              />
-              <g fill="#FFF8EA" stroke="#B8893A" stroke-width=".8">
-                <circle cx="47" cy="118" r="3" />
-                <circle cx="65" cy="120" r="3.4" />
-                <circle cx="83" cy="118" r="3" />
-              </g>
+          <div class="mono rv"><span id="mono"></span></div>
+
+          <div class="assist">
+            <svg class="orn rv" viewBox="0 0 120 14" aria-hidden="true">
+              <path d="M2 7h44M74 7h44" stroke="#B8893A" />
+              <circle cx="60" cy="7" r="4" fill="none" stroke="#B8893A" />
+              <circle cx="60" cy="7" r="1.4" fill="#B8893A" />
             </svg>
-            <div class="mono" id="mono"></div>
+            <p class="at rv">For Assistance &amp; Coordination</p>
+            <div class="p rv">
+              <div class="nm">Narinder Gupta</div>
+              <div class="ph"><a href="tel:+919810889688">98108 89688</a></div>
+            </div>
+            <div class="p rv">
+              <div class="nm">Rahul Gupta</div>
+              <div class="ph"><a href="tel:+919310123919">93101 23919</a></div>
+            </div>
+            <div class="p rv">
+              <div class="nm">Dharmendra Gupta</div>
+              <div class="ph"><a href="tel:+919810986119">98109 86119</a></div>
+            </div>
+            <div class="p rv">
+              <div class="nm">Sandeep Gupta</div>
+              <div class="ph"><a href="tel:+919871666278">98716 66278</a></div>
+            </div>
           </div>
         </div>
         <img
@@ -1976,88 +2062,103 @@
 
     <script>
       /* =====================================================================
-   CONFIG — fill in per client. Names are plain English only.
-   Anything left in [brackets] stays visible as a placeholder.
-   LANG ("en" | "mr") only changes the fixed labels (buttons, headings).
-   startISO / endISO format: "20270214T100000" (local time, no Z).
-   ===================================================================== */
+         CONFIG — fill in per client. Names are plain English only.
+         Anything left in [brackets] stays visible as a placeholder.
+         LANG ("en" | "mr") only changes the fixed labels (buttons, headings).
+         startISO / endISO format: "20270214T100000" (local time, no Z).
+         ===================================================================== */
       const LANG = "en";
 
       const CONFIG = {
-        brideName: "[Bride name]",
-        groomName: "[Groom name]",
-        brideParents: "[Mother's name & Father's name]",
-        groomParents: "[Mother's name & Father's name]",
-        familyNames: "[Bride surname & Groom surname families]",
+        brideName: "Akshita",
+        groomName: "Pranshu",
+        brideParents: "Smt. Anita Gupta & Shri. Narindar Gupta",
+        groomParents: "Smt. Mainsh Saini & Shri. Sachin Saini",
+        familyNames: "Gupta & Saini families",
 
-        mainDay: "[Day]",
-        mainDate: "[Date, Month, Year]",
-        mainTime: "[time]",
-        mainStartISO: "",
-        mainEndISO: "",
-        venueName: "[Venue name]",
-        venueCity: "[City, State]",
-        mapsLink: "[Google Maps URL]",
-        inviteLine: "[One short welcome line]",
-        closingLine: '[One short blessing or "we await you" line]',
-        rsvp: "[WhatsApp number with country code, e.g. 919876543210]", // yahi number pe guests ka RSVP WhatsApp ke through aayega
+        // Main Wedding Details
+        mainDay: "January",
+        mainDate: "18 January 2027",
+        mainTime: "8:00 PM",
+        mainStartISO: "2027-01-18T20:00:00+05:30",
+        mainEndISO: "2027-01-18T23:00:00+05:30",
+        venueName: "Vedanta Farms – Hall Nayaab",
+        venueCity: "Adhyatmik Nagar, Ghaziabad, Uttar Pradesh 201015",
+        mapsLink:
+          "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
 
-        /* Event cards — add or remove rows. img = card ka picture (images/ folder me) */
+        inviteLine: "Join us as we celebrate the beginning of forever.",
+        closingLine:
+          "Your presence and blessings will make our celebration truly special.",
+
+        rsvp: "+91 98108 89688",
+
+        /* All Wedding Celebrations */
         events: [
           {
-            img: "images/art_haldi.jpg",
+            img: "images/art_engage.png",
+            name: "Engagement Ceremony",
+            date: "14 January 2027",
+            time: "5:00 PM",
+            venue: "Vione – Hall No. 02, Commonwealth Games Village, New Delhi",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Vione+Hall+02+Gate+7+CWG+Stadium+Akshardham+Road+New+Delhi+110092",
+            dress: "Not specified",
+            startISO: "2027-01-14T17:00:00+05:30",
+            endISO: "2027-01-14T19:00:00+05:30",
+          },
+          {
+            img: "images/art_haldi.png",
             name: "Haldi",
-            date: "[Day, date, year]",
-            time: "[time]",
-            venue: "[Venue name, City]",
-            mapsLink: "[Google Maps URL]",
-            dress: "[Dress code]",
-            startISO: "",
-            endISO: "",
+            date: "17 January 2027",
+            time: "10:00 AM",
+            venue: "Radisson Blu Towers – Hall Pariney, Kaushambi, Ghaziabad",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
+            dress: "Not specified",
+            startISO: "2027-01-17T10:00:00+05:30",
+            endISO: "2027-01-17T12:00:00+05:30",
           },
           {
-            img: "images/art_engage.jpg",
-            name: "Mehndi",
-            date: "[Day, date, year]",
-            time: "[time]",
-            venue: "[Venue name, City]",
-            mapsLink: "[Google Maps URL]",
-            dress: "[Dress code]",
-            startISO: "",
-            endISO: "",
+            img: "images/art_mehndi.png",
+            name: "Mehendi & Sufi Night",
+            date: "17 January 2027",
+            time: "8:00 PM",
+            venue: "Radisson Blu Towers – Hall Adhyay, Kaushambi, Ghaziabad",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
+            dress: "Not specified",
+            startISO: "2027-01-17T20:00:00+05:30",
+            endISO: "2027-01-17T22:00:00+05:30",
           },
           {
-            img: "images/art_wedding.jpg",
-            name: "Shaadi",
-            date: "[Day, date, year]",
-            time: "[time]",
-            venue: "[Venue name, City]",
-            mapsLink: "[Google Maps URL]",
-            dress: "[Dress code]",
-            startISO: "",
-            endISO: "",
+            img: "images/art_gauripooja.png",
+            name: "Gauri Pooja",
+            date: "18 January 2027",
+            time: "10:00 AM",
+            venue: "Radisson Blu Towers – Hall Utsav, Kaushambi, Ghaziabad",
+            mapsLink:
+              "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
+            dress: "Not specified",
+            startISO: "2027-01-18T10:00:00+05:30",
+            endISO: "2027-01-18T12:00:00+05:30",
           },
           {
-            img: "images/art_ganesh.jpg",
-            name: "[Event name]",
-            date: "[Day, date, year]",
-            time: "[time]",
-            venue: "[Venue name, City]",
-            mapsLink: "[Google Maps URL]",
-            dress: "[Dress code]",
-            startISO: "",
-            endISO: "",
+            img: "images/art_wedding.png",
+            name: "Wedding Ceremony",
+            date: "18 January 2027",
+            time: "8:00 PM",
+            venue: "Vedanta Farms – Hall Nayaab, Adhyatmik Nagar, Ghaziabad",
+            mapsLink:
+              "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
+            dress: "Not specified",
+            startISO: "2027-01-18T20:00:00+05:30",
+            endISO: "2027-01-18T23:00:00+05:30",
           },
         ],
 
-        /* Pre-wedding photos: images/moment-1 … moment-5 (4:5 portrait). Captions optional. */
-        moments: [
-          "[Caption]",
-          "[Caption]",
-          "[Caption]",
-          "[Caption]",
-          "[Caption]",
-        ],
+        /* Pre-wedding photos */
+        moments: ["", "", "", "", ""],
       };
 
       const T = {
@@ -2076,14 +2177,17 @@
         weddingLabel: { en: "The Wedding", mr: "विवाह सोहळा" },
         pullHint: { en: "Pull the scroll down ↓", mr: "चित्र खाली ओढा ↓" },
         saveDate: { en: "Save the date", mr: "तारीख जतन करा" },
+
         addGoogle: {
           en: "Add to Google Calendar",
           mr: "Google Calendar मध्ये जोडा",
         },
+
         addIcs: {
-          en: "Save to phone calendar (.ics)",
-          mr: "फोन कॅलेंडरमध्ये जतन करा (.ics)",
+          en: "Location",
+          mr: "नकाशा",
         },
+
         celebLabel: { en: "Celebrations", mr: "कार्यक्रम" },
         celebTitle: { en: "Join us for", mr: "आपली उपस्थिती प्रार्थनीय" },
         swipe: { en: "Swipe for more →", mr: "पुढे पाहण्यासाठी सरकवा →" },
@@ -2093,6 +2197,7 @@
         dress: { en: "Dress code", mr: "पोशाख" },
         addCal: { en: "Add to calendar", mr: "कॅलेंडर" },
         map: { en: "Location", mr: "नकाशा" },
+
         momLabel: { en: "Pre-wedding", mr: "विवाहपूर्व" },
         momTitle: { en: "Moments we love", mr: "आठवणींचे क्षण" },
         await: { en: "We await you", mr: "आपली वाट पाहात आहोत" },
@@ -2163,7 +2268,7 @@
       const bi = initial(CONFIG.brideName),
         gi = initial(CONFIG.groomName);
       $("#sealTxt").innerHTML = `${bi}<i>&amp;</i>${gi}`;
-      $("#mono").textContent = `${bi} & ${gi}`;
+      $("#mono").textContent = `${bi}${gi}`;
       put($("#ecBride"), CONFIG.brideName);
       put($("#ecGroom"), CONFIG.groomName);
       put($("#otB"), CONFIG.brideName);
@@ -2187,10 +2292,10 @@
         const card = document.createElement("article");
         card.className = "ecard rv";
         card.innerHTML = `${ev.img ? `<img class="art" src="${ev.img}" alt="" loading="lazy" onerror="this.remove()">` : ""}
-    <div class="panel"><img class="motif" src="images/motif.webp" alt="" onerror="this.remove()"><h3></h3>
-    <dl><dt>${T.when[LANG]}</dt><dd class="d"></dd><dt>${T.time[LANG]}</dt><dd class="t"></dd><dt>${T.where[LANG]}</dt><dd class="v"></dd><dt>${T.dress[LANG]}</dt><dd class="x"></dd></dl>
-    <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapHref(ev.mapsLink)}">${T.map[LANG]}</a>
-    <a class="btn" target="_blank" rel="noopener" href="${gcal({ text: `${ev.name} — ${CONFIG.groomName} & ${CONFIG.brideName}`, location: ev.venue, details: `${ev.date} ${ev.time}`, start: ev.startISO, end: ev.endISO })}">${T.addCal[LANG]}</a></div></div>`;
+          <div class="panel"><img class="motif" src="images/motif.webp" alt="" onerror="this.remove()"><h3></h3>
+          <dl><dt>${T.when[LANG]}</dt><dd class="d"></dd><dt>${T.time[LANG]}</dt><dd class="t"></dd><dt>${T.where[LANG]}</dt><dd class="v"></dd><dt>${T.dress[LANG]}</dt><dd class="x"></dd></dl>
+          <div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapHref(ev.mapsLink)}">${T.map[LANG]}</a>
+          <a class="btn" target="_blank" rel="noopener" href="${gcal({ text: `${ev.name} — ${CONFIG.groomName} & ${CONFIG.brideName}`, location: ev.venue, details: `${ev.date} ${ev.time}`, start: ev.startISO, end: ev.endISO })}">${T.addCal[LANG]}</a></div></div>`;
         put($("h3", card), ev.name);
         put($(".d", card), ev.date);
         put($(".t", card), ev.time);
@@ -2248,14 +2353,12 @@
           document.body.classList.remove("modal-open");
         };
         if (isURL(r)) {
-          btn.href = r;
-        } // agar number ki jagah link diya ho to seedha link khulega
-        else {
-          btn.href = "#";
-          btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            open();
-          });
+          // agar number ki jagah link diya ho to seedha link khulega
+          btn.addEventListener("click", () =>
+            window.open(r, "_blank", "noopener"),
+          );
+        } else {
+          btn.addEventListener("click", open);
         }
         $("#mx").addEventListener("click", close);
         modal.addEventListener("click", (e) => {
@@ -2312,44 +2415,10 @@
           start: c.mainStartISO,
           end: c.mainEndISO,
         });
-        const ics = $("#icsMain");
-        if (!c.mainStartISO) {
-          ics.style.display = "none";
-          return;
-        } // needs a real date to build a valid .ics
-        ics.addEventListener("click", (e) => {
-          e.preventDefault();
-          const esc = (s) =>
-            s.replace(/[,;\\]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
-          const body = [
-            "BEGIN:VCALENDAR",
-            "VERSION:2.0",
-            "PRODID:-//Wedding Invitation//EN",
-            "BEGIN:VEVENT",
-            "UID:" + Date.now() + "@wedding-invite",
-            "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d{3}/g, ""),
-            "DTSTART:" + c.mainStartISO,
-            "DTEND:" + (c.mainEndISO || c.mainStartISO),
-            "SUMMARY:" + esc(text),
-            "LOCATION:" + esc(loc),
-            "DESCRIPTION:" + esc(`${c.mainDay} ${c.mainDate} ${c.mainTime}`),
-            "BEGIN:VALARM",
-            "TRIGGER:-P1D",
-            "ACTION:DISPLAY",
-            "DESCRIPTION:Wedding tomorrow",
-            "END:VALARM",
-            "END:VEVENT",
-            "END:VCALENDAR",
-          ].join("\r\n");
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(
-            new Blob([body], { type: "text/calendar" }),
-          );
-          a.download = "wedding.ics";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        });
+        const locationButton = $("#icsMain");
+        locationButton.href = c.mapsLink;
+        locationButton.target = "_blank";
+        locationButton.rel = "noopener noreferrer";
       })();
 
       /* ------------------------------ old-style pull-down scroll ------------------------------ */
@@ -2886,8 +2955,8 @@
         const minutes = document.getElementById("weddingMinutes");
         const seconds = document.getElementById("weddingSeconds");
 
-        // Nishita & Rudransh wedding date
-        const TARGET = new Date("2026-12-11T20:00:00+05:30").getTime();
+        // Akshita & Pranshu wedding date
+        const TARGET = new Date(CONFIG.mainStartISO).getTime();
 
         function pad(value) {
           return String(value).padStart(2, "0");
