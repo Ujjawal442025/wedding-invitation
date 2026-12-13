@@ -375,6 +375,17 @@
         line-height: 1;
         text-shadow: 0 1px 2px rgba(60, 10, 10, 0.6);
       }
+      .seal::before {
+        content: "";
+        position: absolute;
+        inset: 7px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(255, 224, 160, 0.75);
+        box-shadow:
+          inset 0 2px 5px rgba(60, 10, 10, 0.45),
+          0 1px 0 rgba(255, 220, 150, 0.25);
+        pointer-events: none;
+      }
       .seal::after {
         content: "";
         position: absolute;
@@ -1026,29 +1037,34 @@
 
       /* monogram circle */
       .mono {
-        position: relative;
-        width: 10rem;
-        height: 10rem;
+        width: min(8.5rem, 42vw);
         margin: calc(34 * var(--p)) auto 0;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        border: 1px solid rgba(123, 18, 48, 0.75);
+        filter: drop-shadow(0 8px 14px rgba(94, 26, 36, 0.22));
       }
-      .mono::before {
-        content: "";
-        position: absolute;
-        inset: calc(7 * var(--p));
-        border-radius: 50%;
-        border: 1px dashed rgba(123, 18, 48, 0.6);
+      .mono svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        overflow: visible;
       }
-      .mono span {
-        font-family: var(--f-name);
-        font-weight: 600;
-        font-size: 6rem;
-        color: var(--maroon);
-        letter-spacing: -0.02em;
-        line-height: 1;
+      .mono .mA {
+        font-family: var(--f-script);
+        font-size: 92px;
+        fill: var(--maroon);
+        stroke: var(--maroon);
+        stroke-width: 0.6px;
+      }
+      .mono .mAmp {
+        font-family: var(--f-script);
+        font-size: 38px;
+        fill: var(--gold);
+      }
+      .mono .mD {
+        font-family: var(--f-label);
+        font-weight: 700;
+        font-size: 10.5px;
+        letter-spacing: 0.2em;
+        fill: #7a4a12;
       }
 
       /* assistance & coordination */
@@ -1308,6 +1324,16 @@
       body.modal-open {
         overflow: hidden;
       }
+      .rbox {
+        width: min(100%, 380px);
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: 0 4px 14px rgba(94, 26, 36, 0.1) !important;
+        background: rgba(250, 232, 210, 0.6) !important;
+        margin: 6px auto 0;
+        animation: none;
+        text-align: left;
+      }
       #modal {
         position: fixed;
         inset: 0;
@@ -1405,7 +1431,8 @@
       }
       .mbox textarea {
         min-height: 96px;
-        resize: vertical;
+        resize: none;
+        overflow: hidden;
       }
       .mbox input:focus,
       .mbox textarea:focus {
@@ -1471,7 +1498,7 @@
         cursor: pointer;
         background: var(--maroon);
         color: #fff1dc;
-        box-shadow: 0 8px 18px rgba(94, 26, 36, 0.3);
+        box-shadow: 0 3px 8px rgba(94, 26, 36, 0.2);
       }
       .mbox .go:active {
         transform: scale(0.98);
@@ -1709,39 +1736,6 @@
       <p class="opener-label" id="openerLabel" data-t="tapSeal"></p>
     </div>
 
-    <div id="modal" role="dialog" aria-modal="true" aria-label="RSVP">
-      <div class="mbox">
-        <button class="x" id="mx" type="button" aria-label="Close">
-          &times;
-        </button>
-        <form id="rf" autocomplete="off">
-          <h5 data-t="rf_title"></h5>
-          <div class="msub" data-t="rf_sub"></div>
-          <label class="t" for="rn" data-t="rf_name"></label>
-          <input type="text" id="rn" required />
-          <label class="t" data-t="rf_att"></label>
-          <div class="opts">
-            <button
-              type="button"
-              data-a="yes"
-              class="on"
-              data-t="rf_yes"
-            ></button>
-            <button type="button" data-a="no" data-t="rf_no"></button>
-          </div>
-          <label class="t" data-t="rf_guests"></label>
-          <div class="step">
-            <button type="button" id="gm" aria-label="Less">&minus;</button
-            ><b id="gn">1</b
-            ><button type="button" id="gp" aria-label="More">+</button>
-          </div>
-          <label class="t" for="rm" data-t="rf_msg"></label>
-          <textarea id="rm"></textarea>
-          <button class="go" type="submit" data-t="rf_send"></button>
-          <div class="hint" data-t="rf_hint"></div>
-        </form>
-      </div>
-    </div>
     <canvas id="petals" aria-hidden="true"></canvas>
     <canvas id="confetti" aria-hidden="true"></canvas>
 
@@ -1908,15 +1902,348 @@
             style="font-size: 1.25rem; margin-bottom: 22px"
             data-c="closingLine"
           ></p>
-          <button
-            class="rseal rv"
-            id="rsvpBtn"
-            type="button"
-            aria-label="RSVP"
-            data-t="rsvp"
-          ></button>
-          <p class="rsvp-note rv" data-t="rsvpNote"></p>
-          <div class="mono rv"><span id="mono"></span></div>
+          <div class="mbox rbox rv" id="rsvpForm">
+            <form id="rf" autocomplete="off">
+              <h5 data-t="rf_title"></h5>
+              <div class="msub" data-t="rf_sub"></div>
+              <label class="t" for="rn" data-t="rf_name"></label>
+              <input type="text" id="rn" required />
+              <label class="t" data-t="rf_att"></label>
+              <div class="opts">
+                <button
+                  type="button"
+                  data-a="yes"
+                  class="on"
+                  data-t="rf_yes"
+                ></button>
+                <button type="button" data-a="no" data-t="rf_no"></button>
+              </div>
+              <label class="t" data-t="rf_guests"></label>
+              <div class="step">
+                <button type="button" id="gm" aria-label="Less">&minus;</button
+                ><b id="gn">1</b
+                ><button type="button" id="gp" aria-label="More">+</button>
+              </div>
+              <label class="t" for="rm" data-t="rf_msg"></label>
+              <textarea id="rm"></textarea>
+              <button class="go" type="submit" data-t="rf_send"></button>
+              <div class="hint" data-t="rf_hint"></div>
+            </form>
+          </div>
+          <div class="mono rv" role="img" aria-label="Monogram">
+            <svg viewBox="0 0 240 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e6c37a" />
+                  <stop offset=".5" stop-color="#b8893a" />
+                  <stop offset="1" stop-color="#8f6420" />
+                </linearGradient>
+              </defs>
+              <circle
+                cx="120"
+                cy="120"
+                r="114"
+                fill="rgba(255,244,226,.55)"
+                stroke="url(#goldG)"
+                stroke-width="2.2"
+              />
+              <circle
+                cx="120"
+                cy="120"
+                r="108"
+                fill="none"
+                stroke="#5e1a24"
+                stroke-width=".8"
+              />
+              <circle
+                cx="120"
+                cy="120"
+                r="103"
+                fill="none"
+                stroke="url(#goldG)"
+                stroke-width="1"
+                stroke-dasharray="1 4.5"
+                stroke-linecap="round"
+              />
+              <g fill="#6b8f5a" opacity=".85">
+                <ellipse
+                  cx="104.5"
+                  cy="207.6"
+                  rx="10.0"
+                  ry="3.6"
+                  transform="rotate(228.0 104.5 207.6)"
+                />
+                <ellipse
+                  cx="105.8"
+                  cy="200.8"
+                  rx="10.0"
+                  ry="3.6"
+                  transform="rotate(152.0 105.8 200.8)"
+                />
+                <ellipse
+                  cx="135.5"
+                  cy="207.6"
+                  rx="10.0"
+                  ry="3.6"
+                  transform="rotate(208.0 135.5 207.6)"
+                />
+                <ellipse
+                  cx="134.2"
+                  cy="200.8"
+                  rx="10.0"
+                  ry="3.6"
+                  transform="rotate(132.0 134.2 200.8)"
+                />
+                <ellipse
+                  cx="85.0"
+                  cy="201.8"
+                  rx="9.6875"
+                  ry="3.4875000000000003"
+                  transform="rotate(241.1 85.0 201.8)"
+                />
+                <ellipse
+                  cx="87.8"
+                  cy="195.4"
+                  rx="9.6875"
+                  ry="3.4875000000000003"
+                  transform="rotate(165.1 87.8 195.4)"
+                />
+                <ellipse
+                  cx="155.0"
+                  cy="201.8"
+                  rx="9.6875"
+                  ry="3.4875000000000003"
+                  transform="rotate(194.9 155.0 201.8)"
+                />
+                <ellipse
+                  cx="152.2"
+                  cy="195.4"
+                  rx="9.6875"
+                  ry="3.4875000000000003"
+                  transform="rotate(118.9 152.2 195.4)"
+                />
+                <ellipse
+                  cx="67.4"
+                  cy="191.8"
+                  rx="9.375"
+                  ry="3.375"
+                  transform="rotate(254.2 67.4 191.8)"
+                />
+                <ellipse
+                  cx="71.5"
+                  cy="186.1"
+                  rx="9.375"
+                  ry="3.375"
+                  transform="rotate(178.2 71.5 186.1)"
+                />
+                <ellipse
+                  cx="172.6"
+                  cy="191.8"
+                  rx="9.375"
+                  ry="3.375"
+                  transform="rotate(181.8 172.6 191.8)"
+                />
+                <ellipse
+                  cx="168.5"
+                  cy="186.1"
+                  rx="9.375"
+                  ry="3.375"
+                  transform="rotate(105.8 168.5 186.1)"
+                />
+                <ellipse
+                  cx="52.5"
+                  cy="177.9"
+                  rx="9.0625"
+                  ry="3.2625"
+                  transform="rotate(267.4 52.5 177.9)"
+                />
+                <ellipse
+                  cx="57.8"
+                  cy="173.4"
+                  rx="9.0625"
+                  ry="3.2625"
+                  transform="rotate(191.4 57.8 173.4)"
+                />
+                <ellipse
+                  cx="187.5"
+                  cy="177.9"
+                  rx="9.0625"
+                  ry="3.2625"
+                  transform="rotate(168.6 187.5 177.9)"
+                />
+                <ellipse
+                  cx="182.2"
+                  cy="173.4"
+                  rx="9.0625"
+                  ry="3.2625"
+                  transform="rotate(92.6 182.2 173.4)"
+                />
+                <ellipse
+                  cx="41.1"
+                  cy="161.1"
+                  rx="8.75"
+                  ry="3.15"
+                  transform="rotate(280.5 41.1 161.1)"
+                />
+                <ellipse
+                  cx="47.3"
+                  cy="157.9"
+                  rx="8.75"
+                  ry="3.15"
+                  transform="rotate(204.5 47.3 157.9)"
+                />
+                <ellipse
+                  cx="198.9"
+                  cy="161.1"
+                  rx="8.75"
+                  ry="3.15"
+                  transform="rotate(155.5 198.9 161.1)"
+                />
+                <ellipse
+                  cx="192.7"
+                  cy="157.9"
+                  rx="8.75"
+                  ry="3.15"
+                  transform="rotate(79.5 192.7 157.9)"
+                />
+                <ellipse
+                  cx="33.8"
+                  cy="142.1"
+                  rx="8.4375"
+                  ry="3.0375"
+                  transform="rotate(293.6 33.8 142.1)"
+                />
+                <ellipse
+                  cx="40.6"
+                  cy="140.4"
+                  rx="8.4375"
+                  ry="3.0375"
+                  transform="rotate(217.6 40.6 140.4)"
+                />
+                <ellipse
+                  cx="206.2"
+                  cy="142.1"
+                  rx="8.4375"
+                  ry="3.0375"
+                  transform="rotate(142.4 206.2 142.1)"
+                />
+                <ellipse
+                  cx="199.4"
+                  cy="140.4"
+                  rx="8.4375"
+                  ry="3.0375"
+                  transform="rotate(66.4 199.4 140.4)"
+                />
+                <ellipse
+                  cx="31.0"
+                  cy="121.9"
+                  rx="8.125"
+                  ry="2.9250000000000003"
+                  transform="rotate(306.8 31.0 121.9)"
+                />
+                <ellipse
+                  cx="38.0"
+                  cy="121.8"
+                  rx="8.125"
+                  ry="2.9250000000000003"
+                  transform="rotate(230.8 38.0 121.8)"
+                />
+                <ellipse
+                  cx="209.0"
+                  cy="121.9"
+                  rx="8.125"
+                  ry="2.9250000000000003"
+                  transform="rotate(129.2 209.0 121.9)"
+                />
+                <ellipse
+                  cx="202.0"
+                  cy="121.8"
+                  rx="8.125"
+                  ry="2.9250000000000003"
+                  transform="rotate(53.2 202.0 121.8)"
+                />
+                <ellipse
+                  cx="32.9"
+                  cy="101.7"
+                  rx="7.8125"
+                  ry="2.8125"
+                  transform="rotate(319.9 32.9 101.7)"
+                />
+                <ellipse
+                  cx="39.8"
+                  cy="103.1"
+                  rx="7.8125"
+                  ry="2.8125"
+                  transform="rotate(243.9 39.8 103.1)"
+                />
+                <ellipse
+                  cx="207.1"
+                  cy="101.7"
+                  rx="7.8125"
+                  ry="2.8125"
+                  transform="rotate(116.1 207.1 101.7)"
+                />
+                <ellipse
+                  cx="200.2"
+                  cy="103.1"
+                  rx="7.8125"
+                  ry="2.8125"
+                  transform="rotate(40.1 200.2 103.1)"
+                />
+                <ellipse
+                  cx="39.3"
+                  cy="82.4"
+                  rx="7.5"
+                  ry="2.7"
+                  transform="rotate(333.0 39.3 82.4)"
+                />
+                <ellipse
+                  cx="45.7"
+                  cy="85.3"
+                  rx="7.5"
+                  ry="2.7"
+                  transform="rotate(257.0 45.7 85.3)"
+                />
+                <ellipse
+                  cx="200.7"
+                  cy="82.4"
+                  rx="7.5"
+                  ry="2.7"
+                  transform="rotate(103.0 200.7 82.4)"
+                />
+                <ellipse
+                  cx="194.3"
+                  cy="85.3"
+                  rx="7.5"
+                  ry="2.7"
+                  transform="rotate(27.0 194.3 85.3)"
+                />
+              </g>
+              <g fill="#b4382f">
+                <circle cx="120" cy="13" r="3.2" />
+                <circle cx="120" cy="227" r="3.2" />
+              </g>
+              <path d="M120 3.5l6 6-6 6-6-6z" fill="url(#goldG)" />
+              <path d="M120 236.5l6-6-6-6-6 6z" fill="url(#goldG)" />
+              <text
+                id="monoA"
+                x="84"
+                y="150"
+                text-anchor="middle"
+                class="mA"
+              ></text>
+              <text x="121" y="142" text-anchor="middle" class="mAmp">
+                &amp;
+              </text>
+              <text
+                id="monoP"
+                x="160"
+                y="158"
+                text-anchor="middle"
+                class="mA"
+              ></text>
+            </svg>
+          </div>
 
           <div class="assist">
             <svg class="orn rv" viewBox="0 0 120 14" aria-hidden="true">
@@ -1992,7 +2319,8 @@
         mainStartISO: "2027-01-18T20:00:00+05:30",
         mainEndISO: "2027-01-18T23:00:00+05:30",
         venueName: "Vedanta Farms – Hall Nayaab",
-        venueCity: "Adhyatmik Nagar, Ghaziabad, Uttar Pradesh 201015",
+        venueCity:
+          "27 Km Akshardham, Delhi-Hapur By Pass Road, Delhi - Meerut Expy, near AKG College, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh 201015",
         mapsLink:
           "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
 
@@ -2009,7 +2337,8 @@
             name: "Engagement Ceremony",
             date: "14 January 2027",
             time: "5:00 PM",
-            venue: "Vione – Hall No. 02, Commonwealth Games Village, New Delhi",
+            venue:
+              "Vione – Hall No. 02, Gate No. 7, CWG Stadium, Akshardham Rd, Commonwealth Games Village, Pandav Nagar, New Delhi, Delhi 110092",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Vione+Hall+02+Gate+7+CWG+Stadium+Akshardham+Road+New+Delhi+110092",
             startISO: "2027-01-14T17:00:00+05:30",
@@ -2022,7 +2351,8 @@
             dressColor: "#F2C200",
             date: "17 January 2027",
             time: "10:00 AM",
-            venue: "Radisson Blu Towers – Hall Pariney, Kaushambi, Ghaziabad",
+            venue:
+              "Radisson Blu Towers – Hall Adhyay, Distt, CK II, Sector 14, Kaushambi, Ghaziabad, Uttar Pradesh 201010",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
             startISO: "2027-01-17T10:00:00+05:30",
@@ -2035,7 +2365,8 @@
             dressColor: "#4F8A3C",
             date: "17 January 2027",
             time: "8:00 PM",
-            venue: "Radisson Blu Towers – Hall Adhyay, Kaushambi, Ghaziabad",
+            venue:
+              "Radisson Blu Towers – Hall Pariney, Distt, CK II, Sector 14, Kaushambi, Ghaziabad, Uttar Pradesh 201010",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
             startISO: "2027-01-17T20:00:00+05:30",
@@ -2046,7 +2377,8 @@
             name: "Gauri Pooja",
             date: "18 January 2027",
             time: "10:00 AM",
-            venue: "Radisson Blu Towers – Hall Utsav, Kaushambi, Ghaziabad",
+            venue:
+              "Radisson Blu Towers – Hall Utsav, Distt, CK II, Sector 14, Kaushambi, Ghaziabad, Uttar Pradesh 201010",
             mapsLink:
               "https://www.google.com/maps/search/?api=1&query=Radisson+Blu+Towers+Kaushambi+Ghaziabad+201010",
             startISO: "2027-01-18T10:00:00+05:30",
@@ -2057,14 +2389,14 @@
             name: "Wedding Ceremony",
             date: "18 January 2027",
             time: "8:00 PM",
-            venue: "Vedanta Farms – Hall Nayaab, Adhyatmik Nagar, Ghaziabad",
+            venue:
+              "Vedanta Farms – Hall Nayaab, 27 Km Akshardham, Delhi-Hapur By Pass Road, Delhi - Meerut Expy, near AKG College, Adhyatmik Nagar, Ghaziabad, Uttar Pradesh 201015",
             mapsLink:
               "https://www.google.com/maps/place/Vedanta+Farms+Ghaziabad/data=!4m2!3m1!1s0x390cf2423ce756dd:0xba4460ec3bcb99b9",
             startISO: "2027-01-18T20:00:00+05:30",
             endISO: "2027-01-18T23:00:00+05:30",
           },
         ],
-
       };
 
       const T = {
@@ -2108,7 +2440,7 @@
         momTitle: { en: "Moments we love", mr: "आठवणींचे क्षण" },
         await: { en: "We await you", mr: "आपली वाट पाहात आहोत" },
         rsvp: { en: "RSVP", mr: "उपस्थिती कळवा" },
-        rf_title: { en: "Kindly Reply", mr: "कृपया उत्तर द्या" },
+        rf_title: { en: "RSVP", mr: "उपस्थिती" },
         rf_sub: {
           en: "We would be honoured to celebrate with you.",
           mr: "आपल्या उपस्थितीने आम्हाला आनंद होईल.",
@@ -2174,7 +2506,8 @@
       const bi = initial(CONFIG.brideName),
         gi = initial(CONFIG.groomName);
       $("#sealTxt").innerHTML = `${bi}<i>&amp;</i>${gi}`;
-      $("#mono").textContent = `${bi}${gi}`;
+      $("#monoA").textContent = bi;
+      $("#monoP").textContent = gi;
       put($("#ecBride"), CONFIG.brideName);
       put($("#ecGroom"), CONFIG.groomName);
       put($("#otB"), CONFIG.brideName);
@@ -2212,39 +2545,18 @@
 
       /* ------------------------------ RSVP (form -> WhatsApp message) ------------------------------ */
       (function () {
-        const r = CONFIG.rsvp.trim(),
-          btn = $("#rsvpBtn"),
-          modal = $("#modal");
         let att = "yes",
           n = 1;
-        const open = () => {
-          modal.classList.add("show");
-          document.body.classList.add("modal-open");
-          setTimeout(() => $("#rn").focus({ preventScroll: true }), 350);
-        };
-        const close = () => {
-          modal.classList.remove("show");
-          document.body.classList.remove("modal-open");
-        };
-        if (isURL(r)) {
-          // agar number ki jagah link diya ho to seedha link khulega
-          btn.addEventListener("click", () =>
-            window.open(r, "_blank", "noopener"),
-          );
-        } else {
-          btn.addEventListener("click", open);
-        }
-        $("#mx").addEventListener("click", close);
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) close();
+        const form = $("#rf");
+        const ta = $("#rm");
+        ta.addEventListener("input", () => {
+          ta.style.height = "auto";
+          ta.style.height = ta.scrollHeight + "px";
         });
-        addEventListener("keydown", (e) => {
-          if (e.key === "Escape") close();
-        });
-        $$(".opts button", modal).forEach((b) =>
+        $$(".opts button", form).forEach((b) =>
           b.addEventListener("click", () => {
             att = b.dataset.a;
-            $$(".opts button", modal).forEach((x) =>
+            $$(".opts button", form).forEach((x) =>
               x.classList.toggle("on", x === b),
             );
           }),
@@ -2257,7 +2569,7 @@
           n = Math.min(20, n + 1);
           $("#gn").textContent = n;
         });
-        $("#rf").addEventListener("submit", (e) => {
+        form.addEventListener("submit", (e) => {
           e.preventDefault();
           const nm = $("#rn").value.trim(),
             msg = $("#rm").value.trim();
@@ -2267,10 +2579,9 @@
             `Guests: ${att === "yes" ? n : 0}` +
             (msg ? `\nMessage: ${msg}` : "");
           let num = String(CONFIG.rsvp).replace(/\D/g, "");
-          if (num.length === 10) num = "91" + num; // 10 digit ho to India (+91) maan lete hain
+          if (num.length === 10) num = "91" + num;
           const url =
             "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
-          close();
           if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))
             location.href = url;
           else window.open(url, "_blank");
