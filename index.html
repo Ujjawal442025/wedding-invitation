@@ -1301,6 +1301,30 @@
         );
       }
 
+      /* ---------- closing diyas ---------- */
+      .diyas {
+        position: relative;
+        margin: 26px -26px 0;
+        padding-bottom: 8px;
+        text-align: center;
+      }
+      .diyas.in {
+        z-index: auto; /* .in also sets z-index:1, which would block the blend */
+      }
+      .dimg {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 6px 10px rgba(94, 26, 36, 0.18));
+      }
+      .dtxt {
+        margin-top: 14px;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--maroon);
+        text-shadow: 0 1px 8px rgba(255, 240, 220, 0.6);
+      }
+
       /* ---------- RSVP modal ---------- */
       body.modal-open {
         overflow: hidden;
@@ -1946,13 +1970,17 @@
             </div>
           </div>
         </div>
-        <img
-          class="endgar rv"
-          src="images/garland.png"
-          alt=""
-          width="730"
-          height="272"
-        />
+        <div class="diyas rv">
+          <img
+            class="dimg"
+            src="images/diyas.png"
+            alt=""
+            width="2000"
+            height="666"
+            loading="lazy"
+          />
+          <p class="dtxt dev">॥ शुभ विवाह ॥</p>
+        </div>
       </section>
 
       <footer><span data-t="credit"></span></footer>
